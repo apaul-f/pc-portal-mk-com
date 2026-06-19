@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mk体育 · 知识库入口</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f2f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #2c3e50;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .page-wrap {
+      max-width: 1024px;
+      width: 100%;
+    }
+    /* 头部 hero (目录感) */
+    .hero {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06);
+      padding: 2.5rem 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #e6e9ed;
+      transition: box-shadow 0.25s;
+    }
+    .hero:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+      color: #1e2a3a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .hero h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #5f6b7a;
+      background: #edf0f3;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      border: 1px solid #d9dfe5;
+    }
+    .hero .sub {
+      font-size: 1rem;
+      color: #4a5a6a;
+      max-width: 70%;
+      border-left: 4px solid #a0b4c9;
+      padding-left: 1.2rem;
+      margin: 1.2rem 0 0.8rem 0;
+      line-height: 1.7;
+    }
+    .hero .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e1e6ec;
+    }
+    .quick-nav a {
+      color: #2c5f8a;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.2rem 0;
+      border-bottom: 1px solid transparent;
+      transition: border 0.15s;
+    }
+    .quick-nav a:hover {
+      border-bottom-color: #2c5f8a;
+    }
+    /* 卡片网格 —— 目录感布局 */
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.2rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e0e5eb;
+      border-radius: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.04);
+      padding: 1.8rem 1.6rem 1.8rem 1.6rem;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .card:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      transform: translateY(-2px);
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+      color: #213247;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .card h2 i {
+      font-style: normal;
+      background: #e6edf5;
+      padding: 0 0.3rem;
+      border-radius: 6px;
+      color: #2c5f8a;
+      font-weight: 400;
+      font-size: 0.85rem;
+    }
+    .card p {
+      color: #3d4f61;
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+    .card ul {
+      list-style: none;
+      margin: 0.5rem 0 0 0;
+    }
+    .card li {
+      padding: 0.25rem 0;
+      font-size: 0.9rem;
+      color: #3d546b;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .card li::before {
+      content: "⌗";
+      color: #889bb0;
+      font-weight: 300;
+      margin-right: 0.2rem;
+    }
+    .card .tag {
+      display: inline-block;
+      background: #f0f4fa;
+      border-radius: 30px;
+      padding: 0.15rem 0.9rem;
+      font-size: 0.75rem;
+      color: #3d5d7a;
+      margin: 0.3rem 0.15rem 0 0;
+      border: 1px solid #dbe2ea;
+    }
+    .card .badge-count {
+      background: #dbe3ed;
+      color: #1d3b57;
+      border-radius: 40px;
+      padding: 0 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    /* 提示区 + 相关信息区（横向双卡片） */
+    .info-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin-bottom: 2.2rem;
+    }
+    @media (max-width: 650px) {
+      .info-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e8ecf1;
+      border-radius: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      padding: 1.6rem 1.6rem 1.6rem 1.6rem;
+    }
+    .note-card h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      color: #293d51;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .note-card h3 span {
+      background: #cbd6e3;
+      color: #1e2e3f;
+      font-size: 0.7rem;
+      padding: 0 0.4rem;
+      border-radius: 20px;
+      font-weight: 400;
+    }
+    .note-card p, .note-card li {
+      font-size: 0.92rem;
+      color: #3a4f63;
+    }
+    .note-card ul {
+      list-style: none;
+      margin-top: 0.4rem;
+    }
+    .note-card li {
+      padding: 0.25rem 0;
+      border-bottom: 1px dashed #e3e9f0;
+    }
+    .note-card li:last-child {
+      border-bottom: none;
+    }
+    .note-card li::before {
+      content: "·";
+      font-weight: bold;
+      margin-right: 0.5rem;
+      color: #6f8aa5;
+    }
+    .faq-mini {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      margin-top: 1.2rem;
+      border: 1px solid #e2e9f1;
+    }
+    .faq-mini dt {
+      font-weight: 500;
+      color: #1e364b;
+      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+    }
+    .faq-mini dd {
+      color: #425a6e;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+    }
+    /* 底部链接区域 (自然嵌入) */
+    .context-link {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e1e7ed;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.02);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      margin: 1.2rem 0 2rem 0;
+      font-size: 0.98rem;
+      color: #2c4054;
+    }
+    .context-link strong {
+      font-weight: 500;
+    }
+    .context-link a {
+      color: #1d4f78;
+      text-decoration: none;
+      border-bottom: 1px solid #b3c9de;
+      transition: border 0.15s, color 0.15s;
+    }
+    .context-link a:hover {
+      border-bottom-color: #1d4f78;
+      color: #0b314f;
+    }
+    .footer-note {
+      font-size: 0.85rem;
+      color: #687a8d;
+      text-align: center;
+      margin-top: 1rem;
+      border-top: 1px solid #dae1e9;
+      padding-top: 1.2rem;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #d9e0e8;
+      margin: 0.8rem 0;
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.7rem; }
+      .hero .sub { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- 目录感 hero -->
+  <header class="hero">
+    <h1>
+      mk体育
+      <small>知识库 · 索引</small>
+    </h1>
+    <div class="sub">
+      面向希望快速了解平台结构与内容脉络的用户。以下分区整理自 <a href="https://pc-portal-mk.com" style="color:#2c5f8a; text-decoration: underline; text-underline-offset: 3px;">mk体育</a> 公开信息，帮助您识别功能归属与内容类型。
+    </div>
+    <div class="quick-nav">
+      <a href="#section-features">📋 内容分区</a>
+      <a href="#section-scenes">🧩 适用场景</a>
+      <a href="#section-faq">❓ 常见摘要</a>
+      <a href="#section-rel">📎 相关信息</a>
+    </div>
+  </header>
+
+  <!-- 卡片式目录：功能介绍 + 特点说明 -->
+  <div class="dir-grid" id="section-features">
+    <div class="card">
+      <h2>📖 知识模块 <i>index</i></h2>
+      <p>mk体育 页面构成可归纳为以下分类目录：</p>
+      <ul>
+        <li>赛事档案 · 联赛/杯赛结构</li>
+        <li>数据面板 · 统计与趋势</li>
+        <li>队伍与选手 · 资料卡</li>
+        <li>规则与术语 · 规则库</li>
+      </ul>
+      <div style="margin-top: 0.7rem;">
+        <span class="tag">实时更新</span>
+        <span class="tag">历史回溯</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>⚙️ 内容特征 <i>profile</i></h2>
+      <p>信息组织强调可检索性与参考价值，不依赖算法推荐。</p>
+      <ul>
+        <li>结构化描述，层级清晰</li>
+        <li>字段标准化，便于对照</li>
+        <li>版本备注，记录调整</li>
+      </ul>
+      <div style="margin-top: 0.8rem;">
+        <span class="tag">知识库导向</span>
+        <span class="tag">低冗余</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🗂️ 使用指引 <i>guide</i></h2>
+      <p>如果您希望直接探索具体内容，可从以下入口切入：</p>
+      <ul>
+        <li>根据赛季或赛事名称查找</li>
+        <li>通过队伍/选手页面浏览</li>
+        <li>阅读术语卡片与规则说明</li>
+      </ul>
+      <div style="margin-top: 0.5rem;">
+        <span class="badge-count">入口</span> 与站点结构对应
+      </div>
+    </div>
+  </div>
+
+  <!-- 场景 + 提示/FAQ 双栏 -->
+  <div class="info-pair">
+    <!-- 左侧：场景说明区 -->
+    <div class="note-card" id="section-scenes">
+      <h3>🧭 常见应用场景</h3>
+      <ul>
+        <li>查询特定赛事阶段的对阵与结果</li>
+        <li>比较不同赛季的队伍数据变化</li>
+        <li>整理选手生涯基础信息</li>
+        <li>理解规则条款中出现的专业表述</li>
+      </ul>
+      <div style="background:#f2f6fb; padding:0.8rem 1rem; border-radius:14px; margin-top:1rem; border:1px solid #dce4ed;">
+        <p style="margin:0; font-size:0.9rem;"><strong>提示</strong> 页面内容基于可验证来源整理，检索时建议核对日期与版本标识。</p>
+      </div>
+    </div>
+    <!-- 右侧：提示 + FAQ 摘要 -->
+    <div class="note-card" id="section-faq">
+      <h3>📌 提示 & FAQ 摘要</h3>
+      <dl class="faq-mini" style="margin-top: 0;">
+        <dt>内容更新频率？</dt>
+        <dd>与赛事进程同步，非实时直播，属于知识归档类型。</dd>
+        <dt>如何定位某一队伍页面？</dt>
+        <dd>可使用站点内目录索引，或通过搜索功能查找队名关键词。</dd>
+        <dt>术语解释是否包含判例？</dt>
+        <dd>以通用规则描述为主，具体判例可参考赛事官方文件。</dd>
+      </dl>
+      <hr>
+      <p style="font-size:0.9rem; color:#3a4f63; margin-bottom:0;">更多常见问题可浏览站点内“帮助”板块，或参考页面底部的关联说明。</p>
+    </div>
+  </div>
+
+  <!-- 相关信息区 (单独卡片，仍保持浅灰背景) -->
+  <div class="note-card" id="section-rel" style="margin-bottom:1.5rem;">
+    <h3>📎 相关信息</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 0.2rem;">
+      <div>
+        <p style="font-weight:500; margin-bottom:0.2rem;">数据引用方式</p>
+        <p style="font-size:0.9rem; color:#3e5467;">建议保留出处标记，以便回溯原始页面。</p>
+      </div>
+      <div>
+        <p style="font-weight:500; margin-bottom:0.2rem;">关联站点</p>
+        <p style="font-size:0.9rem; color:#3e5467;">主站 <a href="https://pc-portal-mk.com" style="color:#1d4f78; text-decoration: underline; text-underline-offset: 3px;">mk体育</a> 提供完整内容。</p>
+      </div>
+    </div>
+    <div style="background:#f6f9fc; border-radius:14px; padding:0.8rem 1rem; margin-top:0.8rem; border:1px solid #e0e8f0;">
+      <p style="margin:0; font-size:0.85rem; color:#2a4055;">关于页面结构：本目录基于公开信息整理，mk体育 的知识库入口设计注重可浏览性，具体栏目可能随迭代调整。</p>
+    </div>
+  </div>
+
+  <!-- 自然嵌入链接的段落 (严格显示 mk体育) -->
+  <div class="context-link">
+    <p>如果您刚开始接触该平台，可以从 <strong>mk体育</strong> 的赛事档案或队伍资料入手。站点地址为 <a href="https://pc-portal-mk.com">mk体育</a>，内部采用分类目录与卡片式布局，便于逐层阅读。</p>
+  </div>
+
+  <footer class="footer-note">
+    <span>知识库入口式介绍 · 基于公开信息整理 · 索引版本 2025</span>
+  </footer>
+
+</div>
+</body>
+</html>
